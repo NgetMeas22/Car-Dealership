@@ -27,7 +27,7 @@ const Displayproducts = (products = cart) => {
   document.getElementById("show-products").innerHTML = show;
 };
 
-fetch("https://measm2519-cmd.github.io/API-project/Fetch.json")
+fetch("https://ngetmeas22.github.io/API-project/Fetch.json")
   .then((res) => res.json())
   .then((data) => {
     cart = data;
@@ -50,12 +50,9 @@ document.getElementById("search-input").addEventListener("input", (e) => {
       <div class="w-100">
         <h4 class=" text-center text-danger">Search not found.</h4>
       </div>
-    
-  
     `;
   }
 });
-
 // add to cart
 const AddtoCart = (productId) => {
   const products = cart.find((p) => p.id === productId);
@@ -63,7 +60,7 @@ const AddtoCart = (productId) => {
   if (itemcart) {
     itemcart.qty += 1;
   } else {
-    cartItem.push({ ...products, qty: 1 });
+    cartItem.push({...products, qty: 1 });
   }
   Swal.fire({
   position: "top-end",

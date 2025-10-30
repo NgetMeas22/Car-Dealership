@@ -13,18 +13,15 @@ body{
       height: 10vh;
 
     }
-
     .carousel-item {
       position: relative;
       height: 90vh; 
     }
-
     .carousel-item img {
       object-fit: cover;
       height: 100%;
       filter: brightness(70%);
     }
-
     .carousel-caption {
       position: absolute;
       top: 45%;
@@ -34,7 +31,6 @@ body{
       color: #fff;
       max-width: 700px;
     }
-
     .carousel-caption h1 {
       font-size: 4rem;
       font-weight: bold;
@@ -42,11 +38,9 @@ body{
         gap: 20px;
       }
     }
-
     .carousel-caption p {
       font-size: 1rem;
     }
-
     @media (max-width: 991px) {
       /* Tablet */
       .carousel-item {
