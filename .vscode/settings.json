@@ -9,5 +9,6 @@
     "tocart",
     "Updatecart",
     "valuesearch"
-  ]
+  ],
+  "liveServer.settings.port": 5501
 }

@@ -10,7 +10,10 @@ const Displayproducts = (products = cart) => {
             src="${item.image}" alt="">
           <div class=" w-100 px-2 py-2">
             <h5 class="card-title">${item.name}</h5>
-            <p class="card-text flex-grow-1">${item.description.substring(0,40)}...</p>
+            <p class="card-text flex-grow-1">${item.description.substring(
+              0,
+              40
+            )}...</p>
 
             <h5  style="font-size: 15px;" class="card-title">${
               item.category
@@ -60,15 +63,15 @@ const AddtoCart = (productId) => {
   if (itemcart) {
     itemcart.qty += 1;
   } else {
-    cartItem.push({...products, qty: 1 });
+    cartItem.push({ ...products, qty: 1 });
   }
   Swal.fire({
-  position: "top-end",
-  icon: "success",
-  title: `${products.name} Add Your Cart`,
-  showConfirmButton: false,
-  timer: 1500
-});
+    position: "top-end",
+    icon: "success",
+    title: `${products.name} Add Your Cart`,
+    showConfirmButton: false,
+    timer: 1500,
+  });
   Updatecart();
 };
 
@@ -118,7 +121,7 @@ const Updatecart = () => {
     tocart.innerHTML = showitem;
     // total
     let subtotal = cartItem.reduce((sum, pro) => sum + pro.qty * pro.price, 0);
-    let delivery = 150 ;
+    let delivery = 150;
     let total = subtotal + delivery;
     show += `<div class="d-flex justify-content-between">
         <span>Subtotal</span>
@@ -158,25 +161,22 @@ const UpdateQty = (productId, chang) => {
   }
 };
 
-
 // Checkout
 
-const Checkout = () =>{
-  if(cartItem.length === 0){
-    
+const Checkout = () => {
+  if (cartItem.length === 0) {
     Swal.fire({
-  icon: "error",
-  title: "Your Cart Is Empty",
-  text: "PLease Order Product!",
-  
-  });
-  }else{
-    cartItem=[]
-    Updatecart()
+      icon: "error",
+      title: "Your Cart Is Empty",
+      text: "PLease Order Product!",
+    });
+  } else {
+    cartItem = [];
+    Updatecart();
     Swal.fire({
-  title: "Thank For Order",
-  text: "Nice To Meet You..",
-  icon: "success"
-});
+      title: "Thank For Order",
+      text: "Nice To Meet You..",
+      icon: "success",
+    });
   }
-}
+};
